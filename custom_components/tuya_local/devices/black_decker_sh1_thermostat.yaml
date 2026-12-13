@@ -1,0 +1,78 @@
+name: SH1 Thermostat Pro
+
+products:
+  - manufacturer: BLACK+DECKER
+    model: SH1 Thermostat Pro
+
+entities:
+  - entity: climate
+    name: Thermostat
+    dps:
+      # HVAC operating mode
+      - id: 101
+        name: hvac_mode
+        type: string
+        mapping:
+          - dps_val: "Off"
+            value: "off"
+          - dps_val: "Heat"
+            value: heat
+          - dps_val: "Cool"
+            value: cool
+          - dps_val: "Auto"
+            value: heat_cool
+
+      # Target temperature in Fahrenheit
+      - id: 17
+        name: temperature
+        type: integer
+        unit: F
+        range:
+          min: 50
+          max: 90
+
+      # Current room temperature
+      # Device reports Fahrenheit multiplied by 100
+      - id: 29
+        name: current_temperature
+        type: integer
+        unit: F
+        mapping:
+          - scale: 100
+
+      # Fan operating mode
+      - id: 28
+        name: fan_mode
+        type: string
+        mapping:
+          - dps_val: "auto"
+            value: auto
+          - dps_val: "on"
+            value: "on"
+
+      # Temperature unit
+      - id: 23
+        name: temperature_unit
+        type: string
+        mapping:
+          - dps_val: "f"
+            value: F
+          - dps_val: "c"
+            value: C
+
+      # HVAC operating action
+      # Read-only status mapping
+      - id: 109
+        name: hvac_action
+        type: string
+        readonly: true
+        mapping:
+          - dps_val: "close"
+            value: idle
+          - dps_val: "heat"
+            value: heating
+          - dps_val: "heatfan"
+            value: heating
+          - dps_val: "cool"
+            value: cooling
+            
